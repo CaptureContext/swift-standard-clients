@@ -1,0 +1,100 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
+// swift-module-flags: -target arm64-apple-macos12.0 -enable-objc-interop -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -module-name KeychainClientLive
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import Foundation
+@_exported import KeychainClient
+import Security
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension KeychainClientLive::Keychain {
+  public enum AccessPolicy {
+    public static var `default`: KeychainClientLive::Keychain.KeychainClientLive::AccessPolicy {
+      get
+    }
+    case accessibleWhenUnlocked
+    case accessibleWhenUnlockedThisDeviceOnly
+    case accessibleAfterFirstUnlock
+    case accessibleAfterFirstUnlockThisDeviceOnly
+    case accessibleWhenPasscodeSetThisDeviceOnly
+    @available(iOS, introduced: 4.0, deprecated: 12.0, message: "Use an accessibility level that provides some user protection, such as .accessibleAfterFirstUnlock")
+    case accessibleAlways
+    @available(iOS, introduced: 4.0, deprecated: 12.0, message: "Use an accessibility level that provides some user protection, such as .accessibleAfterFirstUnlockThisDeviceOnly")
+    case accessibleAlwaysThisDeviceOnly
+    public var value: CoreFoundation::CFString {
+      get
+    }
+    @_semantics("derived_enum_equals") @_implements(Swift::Equatable, ==(_:_:)) public static func __derived_enum_equals(_ a: KeychainClientLive::Keychain.KeychainClientLive::AccessPolicy, _ b: KeychainClientLive::Keychain.KeychainClientLive::AccessPolicy) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+extension KeychainClientLive::Keychain {
+  public enum Key {
+    case accessGroup
+    case accessible
+    case account
+    case synchronizable
+    case `class`
+    case matchLimit
+    case returnData
+    case valueData
+    case persistentRef
+    @_semantics("derived_enum_equals") @_implements(Swift::Equatable, ==(_:_:)) public static func __derived_enum_equals(_ a: KeychainClientLive::Keychain.KeychainClientLive::Key, _ b: KeychainClientLive::Keychain.KeychainClientLive::Key) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+extension KeychainClientLive::Keychain {
+  public enum Error : Swift::Error {
+    case osError(Darwin::OSStatus)
+    case custom(message: Swift::String)
+    case unknown
+  }
+}
+extension KeychainClientLive::Keychain {
+  public struct OperationResult {
+    internal var code: Darwin::OSStatus
+  }
+}
+final public class Keychain {
+  @_hasInitialValue final private let lock: Foundation::NSLock
+  @_hasInitialValue public static let `default`: KeychainClientLive::Keychain
+  @_hasStorage @_hasInitialValue final public var lastResult: KeychainClientLive::Keychain.KeychainClientLive::OperationResult {
+    get
+  }
+  @_hasStorage final public var keyPrefix: Swift::String {
+    get
+  }
+  @_hasStorage @_hasInitialValue final public var accessGroup: Swift::String? {
+    get
+  }
+  @_hasInitialValue final public var isSynchronizable: Swift::Bool
+  public init(keyPrefix: Swift::String = "", accessGroup: Swift::String? = nil)
+  final public func loadData(forKey key: Swift::String) -> Swift::Result<Foundation::Data, any Swift::Error>
+  final public func saveData(_ data: Foundation::Data, forKey key: Swift::String) -> Swift::Result<Swift::Void, any Swift::Error>
+  @discardableResult
+  final public func delete(key: Swift::String) -> Swift::Result<Swift::Void, any Swift::Error>
+  @discardableResult
+  final public func clear() -> Swift::Result<Swift::Void, any Swift::Error>
+  @discardableResult
+  final public func delete<Keys>(all keys: Keys.Type) -> [Swift::Result<Swift::Void, any Swift::Error>] where Keys : Swift::CaseIterable, Keys : Swift::RawRepresentable, Keys.RawValue == Swift::String
+  @discardableResult
+  final public func setData(_ data: Foundation::Data, forKey key: Swift::String, policy: KeychainClientLive::Keychain.KeychainClientLive::AccessPolicy = .default) -> Swift::Result<Swift::Void, any Swift::Error>
+  final public func getData(forKey key: Swift::String, asReference: Swift::Bool = false) -> Swift::Result<Foundation::Data, any Swift::Error>
+  @objc deinit
+}
+extension KeychainClient::KeychainClient {
+  @_hasInitialValue public static let live: KeychainClient::KeychainClient
+  public static func `default`(keyPrefix: Swift::String = Bundle.main.bundleIdentifier.map { $0.appending(".") } ?? "", accessGroup: Swift::String? = .none) -> KeychainClient::KeychainClient
+}
+extension KeychainClientLive::Keychain.KeychainClientLive::AccessPolicy : Swift::Equatable {}
+extension KeychainClientLive::Keychain.KeychainClientLive::AccessPolicy : Swift::Hashable {}
+extension KeychainClientLive::Keychain.KeychainClientLive::Key : Swift::Equatable {}
+extension KeychainClientLive::Keychain.KeychainClientLive::Key : Swift::Hashable {}

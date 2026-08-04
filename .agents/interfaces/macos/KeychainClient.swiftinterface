@@ -1,0 +1,79 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
+// swift-module-flags: -target arm64-apple-macos12.0 -enable-objc-interop -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -module-name KeychainClient
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import DataRepresentable
+import Foundation
+import Prelude
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct KeychainClient {
+  public init(saveValue: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save, loadValue: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Load, removeValue: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Remove)
+  public var saveValue: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save
+  public var loadValue: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Load
+  public var removeValue: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Remove
+}
+extension KeychainClient::KeychainClient {
+  public struct Key : Swift::RawRepresentable, Swift::ExpressibleByStringLiteral, Swift::ExpressibleByStringInterpolation {
+    public var rawValue: Swift::String
+    public init(rawValue: Swift::String)
+    public init(stringLiteral value: Swift::String)
+    public static func bundle(_ key: KeychainClient::KeychainClient.KeychainClient::Key) -> KeychainClient::KeychainClient.KeychainClient::Key
+    public static func bundle(_ bundle: Foundation::Bundle?, _ key: KeychainClient::KeychainClient.KeychainClient::Key) -> KeychainClient::KeychainClient.KeychainClient::Key
+    public typealias ExtendedGraphemeClusterLiteralType = Swift::String
+    public typealias RawValue = Swift::String
+    public typealias StringInterpolation = Swift::DefaultStringInterpolation
+    public typealias StringLiteralType = Swift::String
+    public typealias UnicodeScalarLiteralType = Swift::String
+  }
+}
+extension KeychainClient::KeychainClient {
+  public enum Operations {
+  }
+}
+extension KeychainClient::KeychainClient.KeychainClient::Operations {
+  public struct Save : Prelude::Function {
+    public typealias Input = (KeychainClient::KeychainClient.KeychainClient::Key, Foundation::Data, KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.KeychainClient::AccessPolicy)
+    public typealias Output = Swift::Void
+    public init(_ call: @escaping KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.Prelude::Signature)
+    public var call: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.Prelude::Signature
+    public func callAsFunction(_ value: any DataRepresentable::DataRepresentable, forKey key: KeychainClient::KeychainClient.KeychainClient::Key, policy: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.KeychainClient::AccessPolicy = .default)
+    public enum AccessPolicy {
+      public static var `default`: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.KeychainClient::AccessPolicy {
+        get
+      }
+      case accessibleWhenUnlocked
+      case accessibleWhenUnlockedThisDeviceOnly
+      case accessibleAfterFirstUnlock
+      case accessibleAfterFirstUnlockThisDeviceOnly
+      case accessibleWhenPasscodeSetThisDeviceOnly
+      @available(iOS, introduced: 4.0, deprecated: 12.0, message: "Use an accessibility level that provides some user protection, such as .accessibleAfterFirstUnlock")
+      case accessibleAlways
+      @available(iOS, introduced: 4.0, deprecated: 12.0, message: "Use an accessibility level that provides some user protection, such as .accessibleAfterFirstUnlockThisDeviceOnly")
+      case accessibleAlwaysThisDeviceOnly
+      @_semantics("derived_enum_equals") @_implements(Swift::Equatable, ==(_:_:)) public static func __derived_enum_equals(_ a: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.KeychainClient::AccessPolicy, _ b: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.KeychainClient::AccessPolicy) -> Swift::Bool
+      public func hash(into hasher: inout Swift::Hasher)
+      public var hashValue: Swift::Int {
+        get
+      }
+    }
+  }
+  public struct Load : Prelude::Function {
+    public typealias Input = KeychainClient::KeychainClient.KeychainClient::Key
+    public typealias Output = Foundation::Data?
+    public init(_ call: @escaping KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Load.Prelude::Signature)
+    public var call: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Load.Prelude::Signature
+    public func callAsFunction<Value>(of type: Value.Type = Value.self, forKey key: KeychainClient::KeychainClient.KeychainClient::Key) -> Value? where Value : DataRepresentable::DataRepresentable
+  }
+  public struct Remove : Prelude::Function {
+    public typealias Input = KeychainClient::KeychainClient.KeychainClient::Key
+    public typealias Output = Swift::Void
+    public init(_ call: @escaping KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Remove.Prelude::Signature)
+    public var call: KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Remove.Prelude::Signature
+    public func callAsFunction(forKey key: KeychainClient::KeychainClient.KeychainClient::Key)
+  }
+}
+extension KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.KeychainClient::AccessPolicy : Swift::Equatable {}
+extension KeychainClient::KeychainClient.KeychainClient::Operations.KeychainClient::Save.KeychainClient::AccessPolicy : Swift::Hashable {}
