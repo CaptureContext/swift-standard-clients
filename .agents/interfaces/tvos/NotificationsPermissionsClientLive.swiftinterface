@@ -1,0 +1,39 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-tvos13.0-simulator -enable-objc-interop -swift-version 5 -O -module-name NotificationsPermissionsClientLive
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import Combine
+@_exported import NotificationsPermissionsClient
+import Swift
+import UIKit
+import UserNotifications
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension NotificationsPermissionsClient.NotificationsPermissionsClient.AuthorizationOptions {
+  public init(options: UserNotifications.UNAuthorizationOptions)
+  public var options: UserNotifications.UNAuthorizationOptions {
+    get
+  }
+}
+extension UserNotifications.UNAuthorizationOptions {
+  public init(options: NotificationsPermissionsClient.NotificationsPermissionsClient.AuthorizationOptions)
+}
+extension NotificationsPermissionsClient.NotificationsPermissionsClient.AuthorizationStatus {
+  public init(status: UserNotifications.UNAuthorizationStatus)
+  public var status: UserNotifications.UNAuthorizationStatus? {
+    get
+  }
+}
+extension NotificationsPermissionsClient.NotificationsPermissionsClient {
+  @_hasInitialValue public static let live: NotificationsPermissionsClient.NotificationsPermissionsClient
+}
+extension NotificationsPermissionsClient.NotificationsPermissionsClient.Operations.RequestAuthorizationStatus {
+  @_hasInitialValue public static let live: NotificationsPermissionsClient.NotificationsPermissionsClient.Operations.RequestAuthorizationStatus
+}
+extension NotificationsPermissionsClient.NotificationsPermissionsClient.Operations.RequestAuthorization {
+  @_hasInitialValue public static let live: NotificationsPermissionsClient.NotificationsPermissionsClient.Operations.RequestAuthorization
+}
+extension NotificationsPermissionsClient.NotificationsPermissionsClient.Operations.ConfigureRemoteNotifications {
+  @_hasInitialValue public static let live: NotificationsPermissionsClient.NotificationsPermissionsClient.Operations.ConfigureRemoteNotifications
+}
