@@ -1,0 +1,38 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
+// swift-module-flags: -target arm64-apple-macos12.0 -enable-objc-interop -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -module-name IDFAPermissionsClientLive
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import AdSupport
+import AppTrackingTransparency
+import Combine
+@_exported import IDFAPermissionsClient
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension IDFAPermissionsClient::IDFAPermissionsClient.IDFAPermissionsClient::AuthorizationStatus {
+  @available(iOS 14, macOS 11, tvOS 14, *)
+  public init(_ status: AppTrackingTransparency::ATTrackingManager.AppTrackingTransparency::AuthorizationStatus)
+  @available(iOS 14, macOS 11, tvOS 14, *)
+  public var status: AppTrackingTransparency::ATTrackingManager.AppTrackingTransparency::AuthorizationStatus? {
+    get
+  }
+}
+extension IDFAPermissionsClient::IDFAPermissionsClient {
+  @_hasInitialValue public static let live: IDFAPermissionsClient::IDFAPermissionsClient
+}
+extension IDFAPermissionsClient::IDFAPermissionsClient.IDFAPermissionsClient::Operations.IDFAPermissionsClient::RequestAuthorizationStatus {
+  public static var live: IDFAPermissionsClient::IDFAPermissionsClient.IDFAPermissionsClient::Operations.IDFAPermissionsClient::RequestAuthorizationStatus {
+    get
+  }
+}
+extension IDFAPermissionsClient::IDFAPermissionsClient.IDFAPermissionsClient::Operations.IDFAPermissionsClient::RequestAuthorization {
+  public static var live: IDFAPermissionsClient::IDFAPermissionsClient.IDFAPermissionsClient::Operations.IDFAPermissionsClient::RequestAuthorization {
+    get
+  }
+}
+extension IDFAPermissionsClient::IDFAPermissionsClient.IDFAPermissionsClient::Operations.IDFAPermissionsClient::RequestIDFA {
+  public static var live: IDFAPermissionsClient::IDFAPermissionsClient.IDFAPermissionsClient::Operations.IDFAPermissionsClient::RequestIDFA {
+    get
+  }
+}

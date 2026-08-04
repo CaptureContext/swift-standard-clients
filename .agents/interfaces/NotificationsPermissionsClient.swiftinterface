@@ -1,0 +1,96 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
+// swift-module-flags: -target arm64-apple-macos12.0 -enable-objc-interop -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -module-name NotificationsPermissionsClient
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import Combine
+import Prelude
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct NotificationsPermissionsClient {
+  public init(requestAuthorizationStatus: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorizationStatus, requestAuthorization: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorization, configureRemoteNotifications: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::ConfigureRemoteNotifications)
+  public var requestAuthorizationStatus: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorizationStatus
+  public var requestAuthorization: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorization
+  public var configureRemoteNotifications: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::ConfigureRemoteNotifications
+}
+extension NotificationsPermissionsClient::NotificationsPermissionsClient {
+  public struct AuthorizationOptions : Swift::OptionSet, Swift::Equatable {
+    public var rawValue: Swift::UInt
+    public init(rawValue: Swift::UInt)
+    public static var badge: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions {
+      get
+    }
+    public static var sound: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions {
+      get
+    }
+    public static var alert: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions {
+      get
+    }
+    public static var carPlay: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions {
+      get
+    }
+    public static var criticalAlert: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions {
+      get
+    }
+    public static var providesAppNotificationSettings: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions {
+      get
+    }
+    public static var provisional: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions {
+      get
+    }
+    public typealias ArrayLiteralElement = NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions
+    public typealias Element = NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions
+    public typealias RawValue = Swift::UInt
+  }
+  public enum AuthorizationStatus : Swift::Equatable {
+    case notDetermined
+    case denied
+    case authorized
+    case provisional
+    case unknown
+    public var isPermissive: Swift::Bool {
+      get
+    }
+    @_semantics("derived_enum_equals") @_implements(Swift::Equatable, ==(_:_:)) public static func __derived_enum_equals(_ a: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationStatus, _ b: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationStatus) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+extension NotificationsPermissionsClient::NotificationsPermissionsClient {
+  public enum Operations {
+  }
+}
+extension NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations {
+  public struct RequestAuthorizationStatus : Prelude::Function {
+    public typealias Input = Swift::Void
+    public typealias Output = Combine::AnyPublisher<NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationStatus, Swift::Never>
+    public init(_ call: @escaping NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorizationStatus.Prelude::Signature)
+    public let call: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorizationStatus.Prelude::Signature
+  }
+  public struct RequestAuthorization : Prelude::Function {
+    public typealias Input = NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationOptions
+    public typealias Output = Combine::AnyPublisher<NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationStatus, Swift::Never>
+    public init(_ call: @escaping NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorization.Prelude::Signature)
+    public let call: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorization.Prelude::Signature
+    public func callAsFunction(options: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorization.NotificationsPermissionsClient::Input) -> NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::RequestAuthorization.NotificationsPermissionsClient::Output
+  }
+  public struct ConfigureRemoteNotifications : Prelude::Function {
+    public enum Input {
+      case register, unregister
+      @_semantics("derived_enum_equals") @_implements(Swift::Equatable, ==(_:_:)) public static func __derived_enum_equals(_ a: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::ConfigureRemoteNotifications.NotificationsPermissionsClient::Input, _ b: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::ConfigureRemoteNotifications.NotificationsPermissionsClient::Input) -> Swift::Bool
+      public func hash(into hasher: inout Swift::Hasher)
+      public var hashValue: Swift::Int {
+        get
+      }
+    }
+    public typealias Output = Swift::Void
+    public init(_ call: @escaping NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::ConfigureRemoteNotifications.Prelude::Signature)
+    public let call: NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::ConfigureRemoteNotifications.Prelude::Signature
+  }
+}
+extension NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::AuthorizationStatus : Swift::Hashable {}
+extension NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::ConfigureRemoteNotifications.NotificationsPermissionsClient::Input : Swift::Equatable {}
+extension NotificationsPermissionsClient::NotificationsPermissionsClient.NotificationsPermissionsClient::Operations.NotificationsPermissionsClient::ConfigureRemoteNotifications.NotificationsPermissionsClient::Input : Swift::Hashable {}
