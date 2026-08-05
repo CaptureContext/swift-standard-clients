@@ -1,0 +1,91 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios13.0-simulator -enable-objc-interop -swift-version 5 -O -module-name IDFAPermissionsClient
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import Combine
+import Foundation
+import Prelude
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct IDFAPermissionsClient {
+  public init(requestAuthorizationStatus: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestAuthorizationStatus, requestAuthorization: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestAuthorization, requestIDFA: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestIDFA)
+  public var requestAuthorizationStatus: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestAuthorizationStatus
+  public var requestAuthorization: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestAuthorization
+  public var requestIDFA: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestIDFA
+}
+extension IDFAPermissionsClient.IDFAPermissionsClient {
+  public struct AuthorizationStatus : Swift.RawRepresentable, Swift.Equatable {
+    public enum RawValue : Swift.Equatable {
+      public enum TrackingManagerStatus : Swift.Int, Swift.Equatable {
+        case notDetermined
+        case restricted
+        case denied
+        case authorized
+        @inlinable public init?(rawValue: Swift.Int)
+        public typealias RawValue = Swift.Int
+        public var rawValue: Swift.Int {
+          @inlinable get
+        }
+      }
+      case trackingManager(IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus.RawValue.TrackingManagerStatus)
+      case identifierManager(isTrackingEnabled: Swift.Bool)
+      case unknown
+      @_semantics("derived_enum_equals") @_implements(Swift.Equatable, ==(_:_:)) public static func __derived_enum_equals(_ a: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus.RawValue, _ b: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus.RawValue) -> Swift.Bool
+    }
+    public var rawValue: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus.RawValue
+    public init(rawValue: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus.RawValue)
+    public static var notDetermined: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus {
+      get
+    }
+    public static var restricted: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus {
+      get
+    }
+    public static var denied: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus {
+      get
+    }
+    public static var authorized: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus {
+      get
+    }
+    public static var unknown: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus {
+      get
+    }
+    public static var unavailableWithTrackingEnabled: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus {
+      get
+    }
+    public static var unavailableWithTrackingDisabled: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus {
+      get
+    }
+    public var isPermissive: Swift.Bool {
+      get
+    }
+  }
+}
+public func ~= (rhs: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus, lhs: IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus) -> Swift.Bool
+extension IDFAPermissionsClient.IDFAPermissionsClient {
+  public enum Operations {
+  }
+}
+extension IDFAPermissionsClient.IDFAPermissionsClient.Operations {
+  public struct RequestAuthorizationStatus : Prelude.Function {
+    public typealias Input = Swift.Void
+    public typealias Output = Combine.AnyPublisher<IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus, Swift.Never>
+    public init(_ call: @escaping IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestAuthorizationStatus.Signature)
+    public let call: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestAuthorizationStatus.Signature
+  }
+  public struct RequestAuthorization : Prelude.Function {
+    public typealias Input = Swift.Void
+    public typealias Output = Combine.AnyPublisher<IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus, Swift.Never>
+    public init(_ call: @escaping IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestAuthorization.Signature)
+    public let call: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestAuthorization.Signature
+  }
+  public struct RequestIDFA : Prelude.Function {
+    public typealias Input = Swift.Void
+    public typealias Output = Combine.AnyPublisher<Foundation.UUID?, Swift.Never>
+    public init(_ call: @escaping IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestIDFA.Signature)
+    public let call: IDFAPermissionsClient.IDFAPermissionsClient.Operations.RequestIDFA.Signature
+  }
+}
+extension IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus.RawValue.TrackingManagerStatus : Swift.Hashable {}
+extension IDFAPermissionsClient.IDFAPermissionsClient.AuthorizationStatus.RawValue.TrackingManagerStatus : Swift.RawRepresentable {}

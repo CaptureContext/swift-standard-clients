@@ -1,79 +1,79 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.25.4 clang-2100.3.25.1)
-// swift-module-flags: -target arm64-apple-macos12.0 -enable-objc-interop -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -module-name DataRepresentable
-// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-macosx10.15 -enable-objc-interop -swift-version 5 -O -module-name DataRepresentable
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
 import CoreGraphics
 import Foundation
 import Swift
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
-public struct AnyDataRepresentable : DataRepresentable::DataRepresentable {
-  private let data: () -> Foundation::Data
-  public init(_ representable: any DataRepresentable::DataRepresentable)
-  public init(dataRepresentation: Foundation::Data)
-  public init(data: @escaping () -> Foundation::Data)
-  public var dataRepresentation: Foundation::Data {
+public struct AnyDataRepresentable : DataRepresentable.DataRepresentable {
+  private let data: () -> Foundation.Data
+  public init(_ representable: any DataRepresentable.DataRepresentable)
+  public init(dataRepresentation: Foundation.Data)
+  public init(data: @escaping () -> Foundation.Data)
+  public var dataRepresentation: Foundation.Data {
     get
   }
 }
-extension DataRepresentable::DataRepresentable {
-  public func eraseToAnyDataRepresentable() -> DataRepresentable::AnyDataRepresentable
+extension DataRepresentable.DataRepresentable {
+  public func eraseToAnyDataRepresentable() -> DataRepresentable.AnyDataRepresentable
 }
 public protocol DataRepresentable {
-  var dataRepresentation: Foundation::Data { get }
-  init?(dataRepresentation: Foundation::Data)
+  var dataRepresentation: Foundation.Data { get }
+  init?(dataRepresentation: Foundation.Data)
 }
-extension DataRepresentable::DataRepresentable {
-  public static func converting(_ representable: any DataRepresentable::DataRepresentable) -> Self?
+extension DataRepresentable.DataRepresentable {
+  public static func converting(_ representable: any DataRepresentable.DataRepresentable) -> Self?
 }
-extension Foundation::Data : DataRepresentable::DataRepresentable {
-  public var dataRepresentation: Foundation::Data {
+extension Foundation.Data : DataRepresentable.DataRepresentable {
+  public var dataRepresentation: Foundation.Data {
     get
   }
-  public init(dataRepresentation data: Foundation::Data)
+  public init(dataRepresentation data: Foundation.Data)
 }
-extension Swift::String : DataRepresentable::DataRepresentable {
-  public var dataRepresentation: Foundation::Data {
+extension Swift.String : DataRepresentable.DataRepresentable {
+  public var dataRepresentation: Foundation.Data {
     get
   }
-  public init?(dataRepresentation data: Foundation::Data)
+  public init?(dataRepresentation data: Foundation.Data)
 }
-extension Swift::Bool : DataRepresentable::DataRepresentable {
-  public var dataRepresentation: Foundation::Data {
+extension Swift.Bool : DataRepresentable.DataRepresentable {
+  public var dataRepresentation: Foundation.Data {
     get
   }
-  public init?(dataRepresentation: Foundation::Data)
+  public init?(dataRepresentation: Foundation.Data)
 }
-extension Swift::Numeric {
-  public var dataRepresentation: Foundation::Data {
+extension Swift.Numeric {
+  public var dataRepresentation: Foundation.Data {
     get
   }
-  public init?(dataRepresentation: Foundation::Data)
+  public init?(dataRepresentation: Foundation.Data)
 }
-extension Swift::Int : DataRepresentable::DataRepresentable {
+extension Swift.Int : DataRepresentable.DataRepresentable {
 }
-extension Swift::Int8 : DataRepresentable::DataRepresentable {
+extension Swift.Int8 : DataRepresentable.DataRepresentable {
 }
-extension Swift::Int16 : DataRepresentable::DataRepresentable {
+extension Swift.Int16 : DataRepresentable.DataRepresentable {
 }
-extension Swift::Int32 : DataRepresentable::DataRepresentable {
+extension Swift.Int32 : DataRepresentable.DataRepresentable {
 }
-extension Swift::Int64 : DataRepresentable::DataRepresentable {
+extension Swift.Int64 : DataRepresentable.DataRepresentable {
 }
-extension Swift::UInt : DataRepresentable::DataRepresentable {
+extension Swift.UInt : DataRepresentable.DataRepresentable {
 }
-extension Swift::UInt8 : DataRepresentable::DataRepresentable {
+extension Swift.UInt8 : DataRepresentable.DataRepresentable {
 }
-extension Swift::UInt16 : DataRepresentable::DataRepresentable {
+extension Swift.UInt16 : DataRepresentable.DataRepresentable {
 }
-extension Swift::UInt32 : DataRepresentable::DataRepresentable {
+extension Swift.UInt32 : DataRepresentable.DataRepresentable {
 }
-extension Swift::UInt64 : DataRepresentable::DataRepresentable {
+extension Swift.UInt64 : DataRepresentable.DataRepresentable {
 }
-extension Swift::Double : DataRepresentable::DataRepresentable {
+extension Swift.Double : DataRepresentable.DataRepresentable {
 }
-extension Swift::Float : DataRepresentable::DataRepresentable {
+extension Swift.Float : DataRepresentable.DataRepresentable {
 }
-extension CoreFoundation::CGFloat : DataRepresentable::DataRepresentable {
+extension CoreFoundation.CGFloat : DataRepresentable.DataRepresentable {
 }

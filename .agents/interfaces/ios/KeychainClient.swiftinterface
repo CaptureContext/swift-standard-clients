@@ -1,0 +1,79 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios13.0-simulator -enable-objc-interop -swift-version 5 -O -module-name KeychainClient
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import DataRepresentable
+import Foundation
+import Prelude
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct KeychainClient {
+  public init(saveValue: KeychainClient.KeychainClient.Operations.Save, loadValue: KeychainClient.KeychainClient.Operations.Load, removeValue: KeychainClient.KeychainClient.Operations.Remove)
+  public var saveValue: KeychainClient.KeychainClient.Operations.Save
+  public var loadValue: KeychainClient.KeychainClient.Operations.Load
+  public var removeValue: KeychainClient.KeychainClient.Operations.Remove
+}
+extension KeychainClient.KeychainClient {
+  public struct Key : Swift.RawRepresentable, Swift.ExpressibleByStringLiteral, Swift.ExpressibleByStringInterpolation {
+    public var rawValue: Swift.String
+    public init(rawValue: Swift.String)
+    public init(stringLiteral value: Swift.String)
+    public static func bundle(_ key: KeychainClient.KeychainClient.Key) -> KeychainClient.KeychainClient.Key
+    public static func bundle(_ bundle: Foundation.Bundle?, _ key: KeychainClient.KeychainClient.Key) -> KeychainClient.KeychainClient.Key
+    public typealias ExtendedGraphemeClusterLiteralType = Swift.String
+    public typealias RawValue = Swift.String
+    public typealias StringInterpolation = Swift.DefaultStringInterpolation
+    public typealias StringLiteralType = Swift.String
+    public typealias UnicodeScalarLiteralType = Swift.String
+  }
+}
+extension KeychainClient.KeychainClient {
+  public enum Operations {
+  }
+}
+extension KeychainClient.KeychainClient.Operations {
+  public struct Save : Prelude.Function {
+    public typealias Input = (KeychainClient.KeychainClient.Key, Foundation.Data, KeychainClient.KeychainClient.Operations.Save.AccessPolicy)
+    public typealias Output = Swift.Void
+    public init(_ call: @escaping KeychainClient.KeychainClient.Operations.Save.Signature)
+    public var call: KeychainClient.KeychainClient.Operations.Save.Signature
+    public func callAsFunction(_ value: any DataRepresentable.DataRepresentable, forKey key: KeychainClient.KeychainClient.Key, policy: KeychainClient.KeychainClient.Operations.Save.AccessPolicy = .default)
+    public enum AccessPolicy {
+      public static var `default`: KeychainClient.KeychainClient.Operations.Save.AccessPolicy {
+        get
+      }
+      case accessibleWhenUnlocked
+      case accessibleWhenUnlockedThisDeviceOnly
+      case accessibleAfterFirstUnlock
+      case accessibleAfterFirstUnlockThisDeviceOnly
+      case accessibleWhenPasscodeSetThisDeviceOnly
+      @available(iOS, introduced: 4.0, deprecated: 12.0, message: "Use an accessibility level that provides some user protection, such as .accessibleAfterFirstUnlock")
+      case accessibleAlways
+      @available(iOS, introduced: 4.0, deprecated: 12.0, message: "Use an accessibility level that provides some user protection, such as .accessibleAfterFirstUnlockThisDeviceOnly")
+      case accessibleAlwaysThisDeviceOnly
+      @_semantics("derived_enum_equals") @_implements(Swift.Equatable, ==(_:_:)) public static func __derived_enum_equals(_ a: KeychainClient.KeychainClient.Operations.Save.AccessPolicy, _ b: KeychainClient.KeychainClient.Operations.Save.AccessPolicy) -> Swift.Bool
+      public func hash(into hasher: inout Swift.Hasher)
+      public var hashValue: Swift.Int {
+        get
+      }
+    }
+  }
+  public struct Load : Prelude.Function {
+    public typealias Input = KeychainClient.KeychainClient.Key
+    public typealias Output = Foundation.Data?
+    public init(_ call: @escaping KeychainClient.KeychainClient.Operations.Load.Signature)
+    public var call: KeychainClient.KeychainClient.Operations.Load.Signature
+    public func callAsFunction<Value>(of type: Value.Type = Value.self, forKey key: KeychainClient.KeychainClient.Key) -> Value? where Value : DataRepresentable.DataRepresentable
+  }
+  public struct Remove : Prelude.Function {
+    public typealias Input = KeychainClient.KeychainClient.Key
+    public typealias Output = Swift.Void
+    public init(_ call: @escaping KeychainClient.KeychainClient.Operations.Remove.Signature)
+    public var call: KeychainClient.KeychainClient.Operations.Remove.Signature
+    public func callAsFunction(forKey key: KeychainClient.KeychainClient.Key)
+  }
+}
+extension KeychainClient.KeychainClient.Operations.Save.AccessPolicy : Swift.Equatable {}
+extension KeychainClient.KeychainClient.Operations.Save.AccessPolicy : Swift.Hashable {}

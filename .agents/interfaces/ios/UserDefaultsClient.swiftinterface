@@ -1,0 +1,58 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios13.0-simulator -enable-objc-interop -swift-version 5 -O -module-name UserDefaultsClient
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import DataRepresentable
+import Foundation
+import Prelude
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct UserDefaultsClient {
+  public init(saveValue: UserDefaultsClient.UserDefaultsClient.Operations.Save, loadValue: UserDefaultsClient.UserDefaultsClient.Operations.Load, removeValue: UserDefaultsClient.UserDefaultsClient.Operations.Remove)
+  public var saveValue: UserDefaultsClient.UserDefaultsClient.Operations.Save
+  public var loadValue: UserDefaultsClient.UserDefaultsClient.Operations.Load
+  public var removeValue: UserDefaultsClient.UserDefaultsClient.Operations.Remove
+}
+extension UserDefaultsClient.UserDefaultsClient {
+  public struct Key : Swift.RawRepresentable, Swift.ExpressibleByStringLiteral, Swift.ExpressibleByStringInterpolation {
+    public var rawValue: Swift.String
+    public init(rawValue: Swift.String)
+    public init(stringLiteral value: Swift.String)
+    public static func bundle(_ key: UserDefaultsClient.UserDefaultsClient.Key) -> UserDefaultsClient.UserDefaultsClient.Key
+    public static func bundle(_ bundle: Foundation.Bundle, _ key: UserDefaultsClient.UserDefaultsClient.Key) -> UserDefaultsClient.UserDefaultsClient.Key
+    public typealias ExtendedGraphemeClusterLiteralType = Swift.String
+    public typealias RawValue = Swift.String
+    public typealias StringInterpolation = Swift.DefaultStringInterpolation
+    public typealias StringLiteralType = Swift.String
+    public typealias UnicodeScalarLiteralType = Swift.String
+  }
+}
+extension UserDefaultsClient.UserDefaultsClient {
+  public enum Operations {
+  }
+}
+extension UserDefaultsClient.UserDefaultsClient.Operations {
+  public struct Save : Prelude.Function {
+    public typealias Input = (UserDefaultsClient.UserDefaultsClient.Key, Foundation.Data)
+    public typealias Output = Swift.Void
+    public init(_ call: @escaping UserDefaultsClient.UserDefaultsClient.Operations.Save.Signature)
+    public var call: UserDefaultsClient.UserDefaultsClient.Operations.Save.Signature
+    public func callAsFunction(_ value: any DataRepresentable.DataRepresentable, forKey key: UserDefaultsClient.UserDefaultsClient.Key)
+  }
+  public struct Load : Prelude.Function {
+    public typealias Input = UserDefaultsClient.UserDefaultsClient.Key
+    public typealias Output = Foundation.Data?
+    public init(_ call: @escaping UserDefaultsClient.UserDefaultsClient.Operations.Load.Signature)
+    public var call: UserDefaultsClient.UserDefaultsClient.Operations.Load.Signature
+    public func callAsFunction<Value>(of type: Value.Type = Value.self, forKey key: UserDefaultsClient.UserDefaultsClient.Key) -> Value? where Value : DataRepresentable.DataRepresentable
+  }
+  public struct Remove : Prelude.Function {
+    public typealias Input = UserDefaultsClient.UserDefaultsClient.Key
+    public typealias Output = Swift.Void
+    public init(_ call: @escaping UserDefaultsClient.UserDefaultsClient.Operations.Remove.Signature)
+    public var call: UserDefaultsClient.UserDefaultsClient.Operations.Remove.Signature
+    public func callAsFunction(forKey key: UserDefaultsClient.UserDefaultsClient.Key)
+  }
+}
