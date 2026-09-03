@@ -104,8 +104,9 @@ let package = Package(
   ],
   dependencies: [
     .package(
+      name: "swift-prelude",
       url: "https://github.com/capturecontext/swift-prelude.git",
-      branch: "cctx/myo-local"
+      .branch("cctx/myo-local")
     )
   ],
   targets: [
