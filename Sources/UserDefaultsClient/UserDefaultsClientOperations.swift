@@ -7,15 +7,16 @@ extension UserDefaultsClient {
 }
 
 extension UserDefaultsClient.Operations {
-  public struct Save: Function {
+  public struct Save: SyncFunction {
     public typealias Input = (UserDefaultsClient.Key, Data)
     public typealias Output = Void
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
 
-    public var call: Signature
+    public var call: SyncSignature
+    public func callAsFunction(_ input: Input) { call(input) }
     
     public func callAsFunction(
       _ value: DataRepresentable,
@@ -23,15 +24,16 @@ extension UserDefaultsClient.Operations {
     ) { return call((key, value.dataRepresentation)) }
   }
 
-  public struct Load: Function {
+  public struct Load: SyncFunction {
     public typealias Input = UserDefaultsClient.Key
     public typealias Output = Data?
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
     
-    public var call: Signature
+    public var call: SyncSignature
+    public func callAsFunction(_ input: Input) -> Output { call(input) }
     
     public func callAsFunction<Value: DataRepresentable>(
       of type: Value.Type = Value.self,
@@ -41,15 +43,16 @@ extension UserDefaultsClient.Operations {
     }
   }
 
-  public struct Remove: Function {
+  public struct Remove: SyncFunction {
     public typealias Input = UserDefaultsClient.Key
     public typealias Output = Void
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
 
-    public var call: Signature
+    public var call: SyncSignature
+    public func callAsFunction(_ input: Input) { call(input) }
     
     public func callAsFunction(forKey key: UserDefaultsClient.Key) {
       return call(key)

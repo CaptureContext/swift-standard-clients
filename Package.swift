@@ -106,7 +106,7 @@ let package = Package(
     .package(
       name: "swift-prelude",
       url: "https://github.com/capturecontext/swift-prelude.git",
-      .upToNextMinor(from: "0.0.1")
+      .upToNextMinor(from: "0.3.0")
     )
   ],
   targets: [

@@ -6,40 +6,43 @@ extension NotificationsPermissionsClient {
 }
 
 extension NotificationsPermissionsClient.Operations {
-  public struct RequestAuthorizationStatus: Function {
+  public struct RequestAuthorizationStatus: SyncFunction {
     public typealias Input = Void
     public typealias Output = AnyPublisher<NotificationsPermissionsClient.AuthorizationStatus, Never>
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
     
-    public let call: Signature
+    public let call: SyncSignature
+    public func callAsFunction(_ input: Input) -> Output { call(input) }
   }
   
-  public struct RequestAuthorization: Function {
+  public struct RequestAuthorization: SyncFunction {
     public typealias Input = NotificationsPermissionsClient.AuthorizationOptions
     public typealias Output = AnyPublisher<NotificationsPermissionsClient.AuthorizationStatus, Never>
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
     
-    public let call: Signature
+    public let call: SyncSignature
+    public func callAsFunction(_ input: Input) -> Output { call(input) }
     
     public func callAsFunction(options: Input) -> Output {
       return call(options)
     }
   }
   
-  public struct ConfigureRemoteNotifications: Function {
+  public struct ConfigureRemoteNotifications: SyncFunction {
     public enum Input { case register, unregister }
     public typealias Output = Void
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
     
-    public let call: Signature
+    public let call: SyncSignature
+    public func callAsFunction(_ input: Input) { call(input) }
   }
 }

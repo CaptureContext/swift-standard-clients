@@ -5,7 +5,7 @@ extension HapticEngineClient {
 }
 
 extension HapticEngineClient.Operations {
-  public struct CreateFeedback: Function {
+  public struct CreateFeedback: SyncFunction {
     public enum Input: Equatable {
       case success
       case warning
@@ -21,11 +21,12 @@ extension HapticEngineClient.Operations {
     
     public typealias Output = HapticFeedback
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
     
-    public var call: Signature
+    public var call: SyncSignature
+    public func callAsFunction(_ input: Input) -> Output { call(input) }
     
     public func callAsFunction(for input: Input) -> Output {
       return call(input)

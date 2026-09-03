@@ -7,15 +7,16 @@ extension KeychainClient {
 }
 
 extension KeychainClient.Operations {
-  public struct Save: Function {
+  public struct Save: SyncFunction {
     public typealias Input = (KeychainClient.Key, Data, AccessPolicy)
     public typealias Output = Void
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
     
-    public var call: Signature
+    public var call: SyncSignature
+    public func callAsFunction(_ input: Input) { call(input) }
     
     public func callAsFunction(
       _ value: DataRepresentable,
@@ -51,15 +52,16 @@ extension KeychainClient.Operations {
     }
   }
   
-  public struct Load: Function {
+  public struct Load: SyncFunction {
     public typealias Input = KeychainClient.Key
     public typealias Output = Data?
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
     
-    public var call: Signature
+    public var call: SyncSignature
+    public func callAsFunction(_ input: Input) -> Output { call(input) }
     
     public func callAsFunction<Value: DataRepresentable>(
       of type: Value.Type = Value.self,
@@ -69,15 +71,16 @@ extension KeychainClient.Operations {
     }
   }
   
-  public struct Remove: Function {
+  public struct Remove: SyncFunction {
     public typealias Input = KeychainClient.Key
     public typealias Output = Void
     
-    public init(_ call: @escaping Signature) {
+    public init(_ call: @escaping SyncSignature) {
       self.call = call
     }
     
-    public var call: Signature
+    public var call: SyncSignature
+    public func callAsFunction(_ input: Input) { call(input) }
     public func callAsFunction(forKey key: KeychainClient.Key) {
       return call(key)
     }
