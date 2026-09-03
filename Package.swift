@@ -106,7 +106,7 @@ let package = Package(
     .package(
       name: "swift-prelude",
       url: "https://github.com/capturecontext/swift-prelude.git",
-      .branch("cctx/myo-local")
+      .upToNextMinor(from: "0.2.0")
     )
   ],
   targets: [
